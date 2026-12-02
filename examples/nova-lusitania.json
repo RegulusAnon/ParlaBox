@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "settings": {
+    "note": "Estrutura fictícia.",
+    "totalSeats": 400,
+    "headerColor": "#a2a9b1",
+    "boxWidth": 22,
+    "barWidth": 100,
+    "view": "grouped",
+    "sort": "order",
+    "label": "name",
+    "showHemicycle": true,
+    "showHemiTotal": true,
+    "showBar": true,
+    "showMajority": true,
+    "showTable": true,
+    "colorBars": true,
+    "links": true,
+    "svgName": "Nova_Lusitania_Assembly_2031.svg",
+    "vacantColor": "#CCCCCC",
+    "sideColors": {
+      "government": "#2E7D32",
+      "opposition": "#C62828",
+      "independent": "#9E9E9E",
+      "other": "#6D4C41"
+    },
+    "title": "Assembleia Nacional da República de Nova Lusitânia",
+    "subtitle": "XII Legislatura (2031–2035)"
+  },
+  "entities": [
+    {
+      "name": "Coalizão Progresso e Futuro",
+      "abbr": "CPF",
+      "color": "#E4572E",
+      "seats": 0,
+      "kind": "coalition",
+      "side": "government",
+      "children": [
+        {
+          "name": "Federação Verde-Trabalhista",
+          "abbr": "FVT",
+          "color": "#C0392B",
+          "seats": 0,
+          "kind": "federation",
+          "side": "inherit",
+          "children": [
+            {
+              "name": "Partido Trabalhista Lusitano",
+              "abbr": "PTL",
+              "color": "#D7263D",
+              "seats": 88,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            },
+            {
+              "name": "Partido Verde",
+              "abbr": "PV",
+              "color": "#2BA84A",
+              "seats": 22,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Partido Socialista Democrático",
+          "abbr": "PSD",
+          "color": "#F46036",
+          "seats": 43,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Partido Social Liberal",
+          "abbr": "PSL",
+          "color": "#F2C14E",
+          "seats": 51,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Bloco Conservador",
+      "abbr": "BC",
+      "color": "#1B4F9C",
+      "seats": 0,
+      "kind": "opp_bloc",
+      "side": "opposition",
+      "children": [
+        {
+          "name": "Partido da Ordem Nacional",
+          "abbr": "PON",
+          "color": "#1D3557",
+          "seats": 72,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Movimento Agrário",
+          "abbr": "MA",
+          "color": "#457B9D",
+          "seats": 30,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Aliança Liberal Reformista",
+      "abbr": "ALR",
+      "color": "#00A6D6",
+      "seats": 45,
+      "kind": "party",
+      "side": "opposition",
+      "children": []
+    },
+    {
+      "name": "Frente Regionalista do Sul",
+      "abbr": "FRS",
+      "color": "#7E52A0",
+      "seats": 28,
+      "kind": "party",
+      "side": "other",
+      "children": []
+    },
+    {
+      "name": "Partido Pirata",
+      "abbr": "PP",
+      "color": "#4B0082",
+      "seats": 9,
+      "kind": "party",
+      "side": "independent",
+      "children": []
+    },
+    {
+      "name": "Independentes",
+      "abbr": "IND",
+      "color": "#B0B0B0",
+      "seats": 12,
+      "kind": "independent",
+      "side": "independent",
+      "children": []
+    }
+  ]
+}

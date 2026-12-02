@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "settings": {
+    "note": "",
+    "totalSeats": 101,
+    "headerColor": "#7b2c3f",
+    "boxWidth": 22,
+    "barWidth": 100,
+    "view": "parties",
+    "sort": "seats",
+    "label": "both",
+    "showHemicycle": true,
+    "showHemiTotal": true,
+    "showBar": true,
+    "showMajority": true,
+    "showTable": true,
+    "colorBars": true,
+    "links": true,
+    "svgName": "Valdoria_Supreme_Council_2140.svg",
+    "vacantColor": "#CCCCCC",
+    "sideColors": {
+      "government": "#2E7D32",
+      "opposition": "#C62828",
+      "independent": "#9E9E9E",
+      "other": "#6D4C41"
+    },
+    "title": "Supreme Council of Valdoria",
+    "subtitle": "7th Council (2140–2145)"
+  },
+  "entities": [
+    {
+      "name": "Crown Unity Bloc",
+      "abbr": "CUB",
+      "color": "#7B2C3F",
+      "seats": 0,
+      "kind": "gov_bloc",
+      "side": "government",
+      "children": [
+        {
+          "name": "Royalist Union",
+          "abbr": "RU",
+          "color": "#8E1B3A",
+          "seats": 38,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Valdorian Christian Democrats",
+          "abbr": "VCD",
+          "color": "#E08E0B",
+          "seats": 14,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Republican Front",
+      "abbr": "RF",
+      "color": "#2D6A4F",
+      "seats": 0,
+      "kind": "opp_bloc",
+      "side": "opposition",
+      "children": [
+        {
+          "name": "Free Citizens Party",
+          "abbr": "FCP",
+          "color": "#40916C",
+          "seats": 21,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Workers’ Commune",
+          "abbr": "WC",
+          "color": "#BC0000",
+          "seats": 12,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Northern Autonomy League",
+          "abbr": "NAL",
+          "color": "#3A86FF",
+          "seats": 7,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Clergy Bench",
+      "abbr": "CB",
+      "color": "#F5F5DC",
+      "seats": 5,
+      "kind": "bloc",
+      "side": "other",
+      "children": []
+    }
+  ]
+}

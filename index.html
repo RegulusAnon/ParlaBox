@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parlabox - Your Parliament WikiBox simulator</title>
+<meta name="description" content="Wikipedia-style parliamentary composition wikiboxes for hypothetical and fictional legislatures. 100% static, offline, PNG export.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26a14 14 0 0 1 28 0' fill='none' stroke='%23a2a9b1' stroke-width='6'/%3E%3Cpath d='M2 26a14 14 0 0 1 14-14' fill='none' stroke='%23c0392b' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 18a14 14 0 0 1 28 0" fill="none" stroke="#a2a9b1" stroke-width="5"/><path d="M2 18a14 14 0 0 1 9-13" fill="none" stroke="#c0392b" stroke-width="5"/><path d="M21 5a14 14 0 0 1 9 13" fill="none" stroke="#1b4f9c" stroke-width="5"/></svg>
+    <div>
+      <h1 data-i18n="app_title">Parlabox - Your Parliament WikiBox simulator</h1>
+      <p class="tagline" data-i18n="app_tagline"></p>
+    </div>
+  </div>
+  <label class="lang">
+    <span data-i18n="language">Idioma</span>
+    <select id="lang-select" aria-label="Language"></select>
+  </label>
+</header>
+
+<main class="layout">
+  <aside class="editor" id="editor">
+
+    <details class="panel" open>
+      <summary data-i18n="sec_general"></summary>
+      <div class="grid">
+        <label class="field wide"><span data-i18n="f_title"></span><input type="text" data-set="title"></label>
+        <label class="field wide"><span data-i18n="f_subtitle"></span><input type="text" data-set="subtitle"></label>
+        <label class="field"><span data-i18n="f_total"></span><input type="number" min="0" step="1" data-set="totalSeats"><small data-i18n="f_total_hint"></small></label>
+        <label class="field wide"><span data-i18n="f_note"></span><input type="text" data-set="note"></label>
+      </div>
+    </details>
+
+    <details class="panel" open>
+      <summary data-i18n="sec_entities"></summary>
+      <p class="hint" data-i18n="hint_tree"></p>
+      <div id="tree" class="tree"></div>
+      <div class="tree-foot">
+        <button type="button" class="btn" id="add-entity"><span aria-hidden="true">＋</span> <span data-i18n="e_add"></span></button>
+        <span id="seat-status" class="status"></span>
+      </div>
+    </details>
+
+    <details class="panel" open>
+      <summary data-i18n="sec_display"></summary>
+      <div class="grid">
+        <label class="field"><span data-i18n="f_view"></span><select data-set="view" id="sel-view"></select></label>
+        <label class="field"><span data-i18n="f_sort"></span><select data-set="sort" id="sel-sort"></select></label>
+        <label class="field"><span data-i18n="f_label"></span><select data-set="label" id="sel-label"></select></label>
+        <label class="field"><span data-i18n="f_box_width"></span><input type="number" min="14" max="60" step="0.5" data-set="boxWidth"></label>
+        <label class="field"><span data-i18n="f_bar_width"></span><input type="number" min="40" max="400" step="5" data-set="barWidth"></label>
+        <label class="field wide"><span data-i18n="f_svg_name"></span><input type="text" data-set="svgName"></label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" data-set="showHemicycle"> <span data-i18n="opt_hemicycle"></span></label>
+        <label><input type="checkbox" data-set="showHemiTotal"> <span data-i18n="opt_hemi_total"></span></label>
+        <label><input type="checkbox" data-set="showBar"> <span data-i18n="opt_bar"></span></label>
+        <label><input type="checkbox" data-set="showMajority"> <span data-i18n="opt_majority"></span></label>
+        <label><input type="checkbox" data-set="showTable"> <span data-i18n="opt_table"></span></label>
+        <label><input type="checkbox" data-set="colorBars"> <span data-i18n="opt_color_bars"></span></label>
+        <label><input type="checkbox" data-set="links"> <span data-i18n="opt_links"></span></label>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary data-i18n="sec_colors"></summary>
+      <div class="grid">
+        <div class="field"><span data-i18n="f_header_color"></span><div class="color-pair" data-color="headerColor"></div></div>
+        <div class="field"><span data-i18n="f_vacant_color"></span><div class="color-pair" data-color="vacantColor"></div></div>
+      </div>
+      <p class="subhead" data-i18n="f_side_colors"></p>
+      <div class="grid">
+        <div class="field"><span data-i18n="side_government"></span><div class="color-pair" data-color="sideColors.government"></div></div>
+        <div class="field"><span data-i18n="side_opposition"></span><div class="color-pair" data-color="sideColors.opposition"></div></div>
+        <div class="field"><span data-i18n="side_independent"></span><div class="color-pair" data-color="sideColors.independent"></div></div>
+        <div class="field"><span data-i18n="side_other"></span><div class="color-pair" data-color="sideColors.other"></div></div>
+      </div>
+    </details>
+
+    <details class="panel" open>
+      <summary data-i18n="sec_file"></summary>
+      <div class="grid">
+        <label class="field wide"><span data-i18n="file_preset"></span><select id="preset-select"></select></label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-save"><span aria-hidden="true">⤓</span> <span data-i18n="file_save"></span></button>
+        <button type="button" class="btn" id="btn-load"><span aria-hidden="true">⤒</span> <span data-i18n="file_load"></span></button>
+        <button type="button" class="btn btn-quiet" id="btn-new" data-i18n="file_new"></button>
+        <input type="file" id="file-input" accept="application/json,.json" hidden>
+      </div>
+    </details>
+  </aside>
+
+  <section class="preview-pane" aria-labelledby="preview-title">
+    <div class="export-bar">
+      <h2 id="preview-title" data-i18n="preview"></h2>
+      <div class="export-controls">
+        <button type="button" class="btn btn-primary" id="btn-png"><span aria-hidden="true">🖼</span> <span data-i18n="x_png"></span></button>
+        <label class="mini"><span data-i18n="x_png_target"></span><select id="png-target"></select></label>
+        <label class="mini"><span data-i18n="x_scale"></span><select id="png-scale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+        <label class="mini"><span data-i18n="x_bg"></span><select id="png-bg"></select></label>
+      </div>
+      <div class="export-controls secondary">
+        <button type="button" class="btn" id="btn-html">&lt;/&gt; <span data-i18n="x_html"></span></button>
+        <button type="button" class="btn" id="btn-wiki">W <span data-i18n="x_wiki"></span></button>
+        <button type="button" class="btn" id="btn-svg">◠ <span data-i18n="x_svg"></span></button>
+      </div>
+    </div>
+    <div class="stage-wrap">
+      <div id="stage" class="stage">
+        <div id="wb-infobox"></div>
+        <div id="wb-table"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span data-i18n="footer_note"></span>
+  <span class="credit">Powered by <strong>Patheon Team</strong></span>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button type="button" class="btn btn-quiet" id="modal-close" data-i18n-title="x_close" aria-label="Close">✕</button>
+    </div>
+    <p class="hint" id="modal-hint"></p>
+    <textarea id="modal-code" spellcheck="false" readonly></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="modal-copy" data-i18n="x_copy"></button>
+      <button type="button" class="btn" id="modal-download" data-i18n="x_download"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/render.js"></script>
+<script src="js/png.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

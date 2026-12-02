@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "settings": {
+    "note": "",
+    "totalSeats": 650,
+    "headerColor": "#a2a9b1",
+    "boxWidth": 24,
+    "barWidth": 100,
+    "view": "grouped",
+    "sort": "order",
+    "label": "name",
+    "showHemicycle": true,
+    "showHemiTotal": true,
+    "showBar": true,
+    "showMajority": true,
+    "showTable": true,
+    "colorBars": true,
+    "links": true,
+    "svgName": "Congreso_Aureliano_LXXX.svg",
+    "vacantColor": "#CCCCCC",
+    "sideColors": {
+      "government": "#2E7D32",
+      "opposition": "#C62828",
+      "independent": "#9E9E9E",
+      "other": "#6D4C41"
+    },
+    "title": "Congreso de la Unión Aureliana",
+    "subtitle": "Legislatura LXXX"
+  },
+  "entities": [
+    {
+      "name": "Gran Alianza Nacional",
+      "abbr": "GAN",
+      "color": "#F4A300",
+      "seats": 0,
+      "kind": "coalition",
+      "side": "government",
+      "children": [
+        {
+          "name": "Federación del Centro",
+          "abbr": "FC",
+          "color": "#FFB627",
+          "seats": 0,
+          "kind": "federation",
+          "side": "inherit",
+          "children": [
+            {
+              "name": "Partido Republicano Aureliano",
+              "abbr": "PRA",
+              "color": "#FF9F1C",
+              "seats": 162,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            },
+            {
+              "name": "Unión Cívica",
+              "abbr": "UC",
+              "color": "#FFD166",
+              "seats": 41,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            },
+            {
+              "name": "Partido Humanista",
+              "abbr": "PH",
+              "color": "#F77F00",
+              "seats": 18,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Federación Regionalista",
+          "abbr": "FR",
+          "color": "#06D6A0",
+          "seats": 0,
+          "kind": "federation",
+          "side": "inherit",
+          "children": [
+            {
+              "name": "Partido de las Islas",
+              "abbr": "PI",
+              "color": "#118AB2",
+              "seats": 25,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            },
+            {
+              "name": "Movimiento del Altiplano",
+              "abbr": "MDA",
+              "color": "#06D6A0",
+              "seats": 22,
+              "kind": "party",
+              "side": "inherit",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "Partido Ecologista",
+          "abbr": "PE",
+          "color": "#3BB273",
+          "seats": 31,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Frente de Oposición Popular",
+      "abbr": "FOP",
+      "color": "#9D0208",
+      "seats": 0,
+      "kind": "opp_bloc",
+      "side": "opposition",
+      "children": [
+        {
+          "name": "Partido Socialista Unificado",
+          "abbr": "PSU",
+          "color": "#D00000",
+          "seats": 147,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Izquierda Libertaria",
+          "abbr": "IL",
+          "color": "#6A040F",
+          "seats": 39,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Partido Feminista",
+          "abbr": "PF",
+          "color": "#C77DFF",
+          "seats": 17,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Bloque Soberanista",
+      "abbr": "BS",
+      "color": "#283618",
+      "seats": 0,
+      "kind": "opp_bloc",
+      "side": "opposition",
+      "children": [
+        {
+          "name": "Patria Aureliana",
+          "abbr": "PA",
+          "color": "#283618",
+          "seats": 92,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        },
+        {
+          "name": "Partido Rural",
+          "abbr": "PR",
+          "color": "#606C38",
+          "seats": 24,
+          "kind": "party",
+          "side": "inherit",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Independientes",
+      "abbr": "IND",
+      "color": "#BDBDBD",
+      "seats": 26,
+      "kind": "independent",
+      "side": "independent",
+      "children": []
+    }
+  ]
+}
