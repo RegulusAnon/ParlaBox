@@ -34,13 +34,6 @@ Este editor estático y autónomo crea **cajas de composición parlamentaria al 
    - `✕` elimina la entidad.
 4. Pulse **Exportar PNG** o elija otra exportación.
 
-## Publicar en GitHub Pages
-
-1. Cree un repositorio (por ejemplo, `parlabox`) y suba todos los archivos manteniendo las carpetas. Los comandos git están en el [README en inglés](README.md#publishing-on-github-pages).
-2. Vaya a **Settings → Pages → Build and deployment → Source** y elija **Deploy from a branch**.
-3. Seleccione la rama `main` y la carpeta `/ (root)`, y pulse **Save**.
-4. En uno o dos minutos el editor estará en `https://<usuario>.github.io/parlabox/`.
-
 ## Ejemplos hipotéticos
 
 La carpeta `examples/` contiene tres estructuras ficticias, también disponibles en el menú «Ejemplos hipotéticos»:
