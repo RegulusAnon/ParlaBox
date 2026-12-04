@@ -34,13 +34,6 @@ Cet éditeur statique et autonome crée des **boîtes de composition parlementai
    - `✕` supprime l’entité.
 4. Cliquez sur **Exporter en PNG** ou choisissez un autre export.
 
-## Publication sur GitHub Pages
-
-1. Créez un dépôt (par exemple `parlabox`) et envoyez tous les fichiers en conservant les dossiers. Pour les commandes git, voir le [README anglais](README.md#publishing-on-github-pages).
-2. Allez dans **Settings → Pages → Build and deployment → Source**, puis choisissez **Deploy from a branch**.
-3. Sélectionnez la branche `main` et le dossier `/ (root)`, puis cliquez sur **Save**.
-4. Après une ou deux minutes, l’éditeur est en ligne à l’adresse `https://<utilisateur>.github.io/parlabox/`.
-
 ## Exemples hypothétiques
 
 Le dossier `examples/` contient trois structures fictives, que l’on retrouve aussi dans le menu « Exemples hypothétiques » :
