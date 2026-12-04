@@ -35,24 +35,6 @@ A fully static, self-contained editor for **Wikipedia-style parliamentary compos
 6. Click **Export PNG**, or use the HTML, Wikipedia or SVG buttons.
 7. Use **Save JSON** to keep your structure, and **Load JSON** to reopen it.
 
-## Publishing on GitHub Pages
-
-1. Create a repository (e.g. `parlabox`) and upload all the files, keeping the folder structure:
-   ```bash
-   git init
-   git add .
-   git commit -m "Parlabox"
-   git branch -M main
-   git remote add origin https://github.com/<username>/parlabox.git
-   git push -u origin main
-   ```
-2. On GitHub, go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-4. Select the branch `main` and the folder `/ (root)`, then click **Save**.
-5. After a minute or two the editor is live at `https://<username>.github.io/parlabox/`.
-
-The `.nojekyll` file is already included, so GitHub serves the files as they are.
-
 ## Hypothetical examples
 
 The `examples/` folder contains three fictional structures. You can also load them from the **Hypothetical examples** menu.
